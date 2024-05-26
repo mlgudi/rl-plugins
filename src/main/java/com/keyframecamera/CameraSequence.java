@@ -303,8 +303,9 @@ public class CameraSequence
                 kf.append(keyframe.toString()).append("\n");
             }
             java.nio.file.Files.write(sequencePath, kf.toString().getBytes(), java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.TRUNCATE_EXISTING);
+            plugin.sendChatMessage("Sequence saved as: " + name + ".txt");
         } catch (Exception e) {
-            plugin.sendChatMessage("Failed to save sequence: " + name);
+            plugin.sendChatMessage("Failed to save sequence: " + name + ".txt");
         }
     }
 

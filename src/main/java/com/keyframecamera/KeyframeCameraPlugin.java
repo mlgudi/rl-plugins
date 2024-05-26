@@ -15,6 +15,10 @@ import net.runelite.api.events.BeforeRender;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
 import net.runelite.client.callback.ClientThread;
+import net.runelite.client.chat.ChatColorType;
+import net.runelite.client.chat.ChatMessageBuilder;
+import net.runelite.client.chat.ChatMessageManager;
+import net.runelite.client.chat.QueuedMessage;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.events.ConfigChanged;
@@ -54,6 +58,9 @@ public class KeyframeCameraPlugin extends Plugin
 
 	@Inject
 	private ConfigManager configManager;
+
+	@Inject
+	private ChatMessageManager chatMessageManager;
 
 	@Getter
 	@Setter
@@ -134,9 +141,20 @@ public class KeyframeCameraPlugin extends Plugin
 	}
 
 	public void sendChatMessage(String message) {
-		clientThread.invoke(() -> {
-			if (client.getGameState() == GameState.LOGGED_IN) client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", message, null);
-		});
+
+		if (client.getGameState() != GameState.LOGGED_IN) return;
+
+		final String chatMessage = new ChatMessageBuilder()
+				.append(ChatColorType.HIGHLIGHT)
+				.append("[Keyframe Camera] ")
+				.append(ChatColorType.NORMAL)
+				.append(message)
+				.build();
+
+		chatMessageManager.queue(QueuedMessage.builder()
+				.type(ChatMessageType.CONSOLE)
+				.runeLiteFormattedMessage(chatMessage)
+				.build());
 	}
 
 	@Subscribe
