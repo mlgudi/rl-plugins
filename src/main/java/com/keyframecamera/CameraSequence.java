@@ -271,9 +271,9 @@ public class CameraSequence
         }
 
         clientThread.invoke(() -> {
-            client.setCameraFocalPointX(keyframe.getFocalX());
-            client.setCameraFocalPointY(keyframe.getFocalY());
-            client.setCameraFocalPointZ(keyframe.getFocalZ());
+            client.setCameraFocalPointX((float) keyframe.getFocalX());
+            client.setCameraFocalPointY((float) keyframe.getFocalY());
+            client.setCameraFocalPointZ((float) keyframe.getFocalZ());
             client.setCameraPitchTarget((int) keyframe.getPitch());
             client.setCameraYawTarget((int) keyframe.getYaw());
             client.runScript(ScriptID.CAMERA_DO_ZOOM, keyframe.getScale(), keyframe.getScale());

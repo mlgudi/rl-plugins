@@ -14,11 +14,11 @@ public class Ease {
         double nextYaw = nextKeyframe.getYaw();
 
         double yawDiff = nextYaw - currentYaw;
-        if (Math.abs(yawDiff) > 1024) {
+        if (Math.abs(yawDiff) > 8192) {
             if (yawDiff > 0) {
-                currentYaw += 2048;
+                currentYaw += 16384;
             } else {
-                nextYaw += 2048;
+                nextYaw += 16384;
             }
         }
 
@@ -28,7 +28,7 @@ public class Ease {
                 lerp(currentKeyframe.getFocalY(), nextKeyframe.getFocalY(), interpolationFactor),
                 lerp(currentKeyframe.getFocalZ(), nextKeyframe.getFocalZ(), interpolationFactor),
                 lerp(currentKeyframe.getPitch(), nextKeyframe.getPitch(), interpolationFactor),
-                lerp(currentYaw, nextYaw, interpolationFactor) % 2048,
+                lerp(currentYaw, nextYaw, interpolationFactor) % 16384,
                 (int) lerp(currentKeyframe.getScale(), nextKeyframe.getScale(), interpolationFactor),
                 currentKeyframe.getEase()
         );
